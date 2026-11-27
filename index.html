@@ -594,8 +594,8 @@
       <div class="field">
         <label for="model-select">Modèle Gemini</label>
         <select id="model-select">
-          <option value="gemini-2.5-flash">gemini-2.5-flash (recommandé)</option>
-          <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash (recommandé)</option>
+          <option value="gemini-3.8-pro">gemini-3.8-pro</option>
         </select>
       </div>
       <div class="modal-actions">
@@ -1326,7 +1326,12 @@ aussi les élèves qui réussissent. »`
     }
 
     function getModel() {
-      return localStorage.getItem(STORAGE_KEY_MODEL) || "gemini-2.5-flash";
+      const saved = localStorage.getItem(STORAGE_KEY_MODEL);
+      if (!saved || saved === "gemini-2.5-flash" || saved === "gemini-2.5-pro") {
+        localStorage.setItem(STORAGE_KEY_MODEL, "gemini-3.8-flash");
+        return "gemini-3.8-flash";
+      }
+      return saved;
     }
 
     function updateApiBadge() {
